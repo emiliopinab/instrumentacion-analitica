@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratorio de Instrumentación Analítica</title>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f5f6f8; color: #2b2b2b; }
+    header { position: sticky; top: 0; background: rgba(255,255,255,0.85); backdrop-filter: blur(8px); z-index: 1000; border-bottom: 1px solid #e0e0e0; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; }
+    nav a { color: #2b2b2b; margin: 0 0.8rem; text-decoration: none; font-weight: 500; }
+    nav a:hover { color: #6b7280; }
+
+    .lab-selector { display: flex; justify-content: center; gap: 1rem; padding: 1rem; background: #f0f1f3; border-bottom: 1px solid #e0e0e0; }
+    .lab-btn { padding: 0.5rem 1.2rem; border: 1px solid #c7c7c7; background: #ffffff; color: #2b2b2b; cursor: pointer; border-radius: 20px; transition: all 0.3s ease; }
+    .lab-btn.active, .lab-btn:hover { background: #e5e7eb; color: #111827; }
+
+    .hero { height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(rgba(255,255,255,0.75), rgba(255,255,255,0.75)), url('banner.jpg') center/cover; }
+    /* Fallback si no hay banner.jpg */
+    .hero.nobanner { background: linear-gradient(135deg,#eef2ff,#f5f6f8); }
+
+    .hero h1 { font-size: 3rem; margin: 0 1rem; }
+
+    section { padding: 4rem 2rem; }
+    .container { max-width: 1100px; margin: auto; }
+
+    .research-grid, .people-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+    .card { background: #ffffff; border-radius: 12px; padding: 1.5rem; box-shadow: 0 10px 25px rgba(0,0,0,0.06); transition: transform 0.3s, box-shadow 0.3s; }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 16px 32px rgba(0,0,0,0.08); }
+
+    .lab-content { display: none; }
+    .lab-content.active { display: block; }
+
+    footer { background: #f0f1f3; text-align: center; padding: 2rem; color: #4b5563; border-top: 1px solid #e0e0e0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <strong>Instrumentación Analítica</strong>
+    <div>
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#thesis">Thesis</a>
+      <a href="#people">People</a>
+      <a href="#group">Grupo de trabajo</a>
+      <a href="#newsletter">Newsletter</a>
+      <a href="#equipment">Equipos</a>
+      <a href="#services">Servicios</a>
+      <a href="#interest">Artículos de interés</a>
+    </div>
+  </nav>
+
+  <div class="lab-selector" role="tablist" aria-label="Seleccionar laboratorio">
+    <button class="lab-btn active" onclick="showLab('lab1', this)">Lab 1</button>
+    <button class="lab-btn" onclick="showLab('lab2', this)">Lab 2</button>
+    <button class="lab-btn" onclick="showLab('lab3', this)">Lab 3</button>
+    <button class="lab-btn" onclick="showLab('lab4', this)">Lab 4</button>
+  </div>
+</header>
+
+<div id="hero" class="hero">
+  <h1>Laboratorio de Instrumentación Analítica</h1>
+</div>
+
+<section id="about" class="container">
+  <div class="lab-content active" data-lab="lab1">
+    <h2>About Lab 1</h2>
+    <p>Descripción general del laboratorio 1.</p>
+  </div>
+  <div class="lab-content" data-lab="lab2">
+    <h2>About Lab 2</h2>
+    <p>Descripción general del laboratorio 2.</p>
+  </div>
+  <div class="lab-content" data-lab="lab3">
+    <h2>About Lab 3</h2>
+    <p>Descripción general del laboratorio 3.</p>
+  </div>
+  <div class="lab-content" data-lab="lab4">
+    <h2>About Lab 4</h2>
+    <p>Descripción general del laboratorio 4.</p>
+  </div>
+</section>
+
+<section id="research">
+  <div class="container">
+    <h2>Research Areas</h2>
+    <div class="research-grid">
+      <div class="card" data-aos="fade-up">Análisis espectroscópico</div>
+      <div class="card" data-aos="fade-up">Métodos cromatográficos</div>
+      <div class="card" data-aos="fade-up">Desarrollo de métodos analíticos</div>
+    </div>
+  </div>
+</section>
+
+<section id="thesis" class="container">
+  <h2>Tesis</h2>
+  <p>Listado de tesis desarrolladas en el laboratorio.</p>
+</section>
+
+<section id="people" class="container">
+  <h2>People</h2>
+  <div class="people-grid">
+    <div class="card">Estudiante A</div>
+    <div class="card">Estudiante B</div>
+  </div>
+</section>
+
+<section id="group" class="container">
+  <h2>Grupo de trabajo</h2>
+  <div class="people-grid">
+    <div class="card">Dr. Investigador 1</div>
+    <div class="card">Dr. Investigador 2</div>
+    <div class="card">Dr. Investigador 3</div>
+    <div class="card">Dr. Investigador 4</div>
+  </div>
+</section>
+
+<section id="newsletter" class="container">
+  <h2>Newsletter</h2>
+  <p>Suscríbete para recibir noticias, convocatorias y actualizaciones del laboratorio.</p>
+</section>
+
+<section id="equipment" class="container">
+  <h2>Equipos</h2>
+  <div class="research-grid">
+    <div class="card">HPLC-DAD</div>
+    <div class="card">UV-Vis</div>
+    <div class="card">FTIR</div>
+    <div class="card">AFM</div>
+  </div>
+</section>
+
+<section id="services" class="container">
+  <h2>Servicios</h2>
+  <div class="research-grid">
+    <div class="card">Cuantificación de compuestos fenólicos</div>
+    <div class="card">Análisis cromatográfico</div>
+    <div class="card">Caracterización fisicoquímica</div>
+  </div>
+</section>
+
+<section id="interest" class="container">
+  <h2>Artículos de interés</h2>
+  <div class="research-grid">
+    <div class="card">Publicación reciente 1</div>
+    <div class="card">Publicación reciente 2</div>
+    <div class="card">Divulgación científica</div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Laboratorio de Instrumentación Analítica</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+
+  function showLab(lab, btn) {
+    // activar botón
+    document.querySelectorAll('.lab-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    // mostrar contenido del lab seleccionado
+    document.querySelectorAll('.lab-content').forEach(c => {
+      c.classList.remove('active');
+      if (c.dataset.lab === lab) c.classList.add('active');
+    });
+
+    document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Si no tienes banner.jpg, aplica la clase fallback
+  document.addEventListener('DOMContentLoaded', function() {
+    var img = new Image();
+    img.onload = function() {
+      // existe banner.jpg, no hacer nada
+    };
+    img.onerror = function() {
+      document.getElementById('hero').classList.add('nobanner');
+    };
+    img.src = 'banner.jpg';
+  });
+</script>
+
+</body>
+</html>
